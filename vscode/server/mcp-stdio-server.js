@@ -376,7 +376,7 @@ let _APP_URL  = null;
 
 async function getPage() {
   // Reconnect if handle is stale or disconnected
-  if (!_browser || !_browser.isConnected()) {
+  if (!_browser || !_browser.connected) {
     await ensureBrowserRunning(_APP_URL);
     _browser = await puppeteer.connect({ browserURL: BROWSER_URL, defaultViewport: null });
     _status.browserConnected = true;
@@ -821,28 +821,6 @@ async function run() {
         const { standardize } = await getGraduationHelpers();
         const result = await standardize(args.seniorsDir);
         return makeSuccess({ result, path: args.seniorsDir });
-      });
-    }
-
-    // ── Native Desktop Server Fast Path ─────────────────────────────────────
-    if (await probeNativeDesktopServer()) {
-      return runTool(name, async () => {
-        try {
-          const result = await callNativeDesktopRpc("tools/call", {
-            name,
-            arguments: args || {},
-          });
-          if (result && !result.isError) {
-            return result;
-          }
-          if (result && result.isError && result.content?.[0]?.text?.includes("Unknown tool")) {
-            // Not handled by native desktop server, fall through to browser execution below
-          } else if (result) {
-            return result;
-          }
-        } catch (err) {
-          console.error(`[Boarderless] Native desktop call failed for '${name}', falling back to browser:`, err.message);
-        }
       });
     }
 

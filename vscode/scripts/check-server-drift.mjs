@@ -97,6 +97,12 @@ if (code.includes('../mcp') || code.includes('../../packages') || code.includes(
   pass("Bundled server has no external sibling directory paths");
 }
 
+if (/\b(?:probeNativeDesktopServer|callNativeDesktopRpc|NATIVE_MCP_PORT|NATIVE_MCP_URL)\b/.test(currentAdapted)) {
+  fail('The VS Code server still references the native desktop fast path.');
+} else {
+  pass('The VS Code server only uses the browser bridge.');
+}
+
 // 5. Syntax check
 try {
   execFileSync('node', ['--check', currentAdaptedPath]);

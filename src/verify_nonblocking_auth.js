@@ -153,6 +153,7 @@ async function run() {
     const hasErrorCodes = src.includes("makeError") && src.includes("AUTH_REQUIRED") && src.includes("BROWSER_CONNECT_FAILED");
     const hasNoCrossplatformPaths = !src.includes("C:\\\\Users\\\\Beast") && !src.includes("/Users/beast");
 
+    results.push({ test: "Puppeteer connection checks use the supported connected getter", passed: /\b_browser\.connected\b/.test(src) && !/\b_browser\.isConnected\s*\(/.test(src) });
     results.push({ test: "get_server_status tool defined", passed: hasStatus });
     results.push({ test: "Structured error codes present", passed: hasErrorCodes });
     results.push({ test: "No hardcoded machine paths in source", passed: hasNoCrossplatformPaths });

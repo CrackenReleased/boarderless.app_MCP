@@ -417,7 +417,7 @@ let _APP_URL  = null;
 
 async function getPage() {
   // Reconnect if handle is stale or disconnected
-  if (!_browser || !_browser.isConnected()) {
+  if (!_browser || !_browser.connected) {
     await ensureBrowserRunning(_APP_URL);
     _browser = await puppeteer.connect({ browserURL: BROWSER_URL, defaultViewport: null });
     _status.browserConnected = true;

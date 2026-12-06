@@ -1,3 +1,12 @@
+### Boarderless MCP v0.1.30 distribution — 2026-12-06 13:51:28
+
+- Declared Node.js 22.12.0 or newer across the npm package, Claude Desktop bundle, and VS Code extension.
+
+### Boarderless MCP v0.1.30 — 2026-12-06 13:43:43
+
+- Restored live canvas connections with Puppeteer 25.
+- Fixed VS Code tool calls by excluding native desktop dispatch from its browser connector.
+
 ### v0.1.30 VS Code extension OS command injection hardening — 2026-11-09 10:44:00
 
 - Replaced `child_process.exec(cmd)` in `vscode/src/extension.ts` (`boarderless.openCanvas`) with `child_process.spawn(..., { shell: false })` and added strict boundary validators `validateSafeAppUrl` (`http:`/`https:`, max 2048 chars, zero shell metacharacters) and `validateSafeDebugPort` (`1`–`65535`) to prevent `.vscode/settings.json` command injection.

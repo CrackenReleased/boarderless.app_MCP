@@ -1,3 +1,16 @@
+## 2026-12-06 13:51:28 — Codex — Prepare Boarderless MCP v0.1.30 production artifacts
+
+- Aligned npm, Claude Desktop, and VS Code metadata on Node.js 22.12.0, the floor required by the locked Puppeteer 25 dependency. The package boundary regression failed against the old metadata and passed with the aligned requirements.
+- Re-ran npm and VS Code suites and the npm publish dry run. Built the Claude Desktop bundle and VSIX, verified their version, dependencies, and exact server bytes, and ran a stdio handshake and workspace diagnostic from each unpacked artifact.
+
+## 2026-12-06 13:43:43 — Codex — Boarderless MCP v0.1.30 live canvas compatibility
+
+- Fixed the Puppeteer connection guard in src/mcp-stdio-server.js. Puppeteer 25 exposes Browser.connected and removed Browser.isConnected(). Regenerated the VS Code server from the canonical connector.
+- Fixed VS Code server generation so the browser-only bundle drops the native desktop dispatch block and its unavailable functions. The existing drift check now checks for those references independently of the generator.
+- The regressions in src/verify_nonblocking_auth.js and vscode/scripts/check-server-drift.mjs each failed before their fix and passed afterward. The MCP and VS Code suites passed. The sibling scan found the obsolete Puppeteer call in the standalone server and its generated VS Code copy.
+- Both v0.1.30 stdio entry points attached to visible Chrome on the production v0.2.643 canvas and listed 20 tools. Board reads returned AUTH_REQUIRED in the signed-out test profile.
+- The running Windows launcher v0.1.29 displays the repaired repository connector path in its client configuration. GitHub's latest launcher is v0.1.29. npm's latest connector is v0.1.28. The v0.1.30 fixes are local, and the npm account check returned HTTP 401.
+
 ## 2026-11-09 10:44:00 — Antigravity — VS Code extension OS command injection hardening (v0.1.30 prepared)
 
 Eliminated OS command injection in `vscode/src/extension.ts` (`boarderless.openCanvas`) where workspace setting `boarderless.mcp.appUrl` was interpolated directly into a shell command string passed to `child_process.exec`. Added exported `validateSafeAppUrl(rawUrl)` (enforcing `http:`/`https:`, max 2048 chars, and rejecting shell metacharacters) and `validateSafeDebugPort(rawPort)`, resolved the browser executable directly, and replaced `exec(cmd)` with `spawn(browserExe, args, { detached: true, stdio: 'ignore', shell: false })`. Rebuilt `vscode/dist/extension.js` and added command-injection regression tests in `vscode/scripts/verify-extension.mjs` (verified RED before rebuild, GREEN after rebuild).

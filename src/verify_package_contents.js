@@ -14,6 +14,20 @@ const tauriVersion = JSON.parse(readProjectFile('src-tauri/tauri.conf.json')).ve
 const cargoVersion = readProjectFile('src-tauri/Cargo.toml').match(/^version = "([^"]+)"/m)?.[1];
 const uiVersion = readProjectFile('ui/index.html').match(/Boarderless v([0-9.]+)/)?.[1];
 
+const claudeManifest = JSON.parse(readProjectFile('manifest.json'));
+const npmLock = JSON.parse(readProjectFile('package-lock.json'));
+const extensionManifest = JSON.parse(readProjectFile('vscode/package.json'));
+const extensionLock = JSON.parse(readProjectFile('vscode/package-lock.json'));
+
+for (const [label, supportedNode, lock] of [
+  ['npm', manifest.engines.node, npmLock],
+  ['Claude Desktop', claudeManifest.compatibility.runtimes.node, npmLock],
+  ['VS Code', extensionManifest.engines.node, extensionLock],
+]) {
+  assert.equal(supportedNode, lock.packages['node_modules/puppeteer-core'].engines.node,
+    label + ' must advertise the installed Puppeteer Node.js requirement');
+}
+
 assert.equal(runtimeVersion, packageVersion, 'Runtime server version must match package.json');
 assert.equal(tauriVersion, packageVersion, 'Tauri application version must match package.json');
 assert.equal(cargoVersion, packageVersion, 'Cargo package version must match package.json');

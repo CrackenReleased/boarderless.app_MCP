@@ -22,7 +22,7 @@ export function adaptMcpStdioServer(canonicalSource) {
   adapted = adapted.replace(desktopStatusRegex, '\n        const checks = [');
 
   // 3. Remove native desktop fast path in tools/call dispatch
-  const desktopDispatchRegex = /\n\s*\/\/ ── Native Desktop Server Fast Path ──[\s\S]*?falling back to browser:', err\.message\);\n\s*\}\n\s*\}\);\n\s*\}/;
+  const desktopDispatchRegex = /\r?\n[ \t]*\/\/ ── Native Desktop Server Fast Path[^\r\n]*[\s\S]*?(?=\r?\n[ \t]*\/\/ ── All canvas tools)/;
   adapted = adapted.replace(desktopDispatchRegex, '');
 
   return adapted;

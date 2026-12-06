@@ -10,6 +10,8 @@ Provides programmatic, zero-configuration integration for the **Boarderless Mode
 
 ## Prerequisites
 
+Install Node.js 22.12.0 or higher and make it available on your PATH.
+
 1.  **Google Chrome / Chromium Browser**: Set up with remote debugging active on port `9222`.
     *   *Tip: Use the command palette command `Boarderless: Launch Debug Browser` to launch this automatically.*
 2.  **Authenticated Session**: Ensure you are signed in on `https://boarderless.app/canvas`.
